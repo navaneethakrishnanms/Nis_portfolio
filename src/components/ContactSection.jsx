@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { FiSend, FiGithub, FiLinkedin, FiMail, FiMapPin, FiCheckCircle, FiPhone } from 'react-icons/fi';
+import { FiSend, FiGithub, FiLinkedin, FiMail, FiMapPin, FiCheckCircle, FiPhone, FiExternalLink } from 'react-icons/fi';
 
 const ContactSection = () => {
   const sectionRef = useRef(null);
@@ -90,28 +90,36 @@ const ContactSection = () => {
           {/* Contact Info */}
           <div className="lg:col-span-2 space-y-6 section-fade">
             {/* Info cards */}
-            {contactInfo.map((item, i) => (
-              <div key={i} className="cyber-card rounded-xl p-4 flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan group-hover:bg-cyber-cyan/20 transition-colors flex-shrink-0">
-                  {item.icon}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-slate-500 text-xs font-mono mb-1 tracking-wider">{item.label}</div>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target={item.href.startsWith('http') ? '_blank' : undefined}
-                      rel="noopener noreferrer"
-                      className="text-white text-sm font-medium hover:text-cyber-cyan transition-colors truncate block cursor-none"
-                    >
+            {contactInfo.map((item, i) => {
+              const CardWrapper = item.href ? 'a' : 'div';
+              const linkProps = item.href
+                ? {
+                    href: item.href,
+                    target: item.href.startsWith('http') ? '_blank' : undefined,
+                    rel: item.href.startsWith('http') ? 'noopener noreferrer' : undefined,
+                  }
+                : {};
+              return (
+                <CardWrapper
+                  key={i}
+                  {...linkProps}
+                  className={`cyber-card rounded-xl p-4 flex items-center gap-4 group transition-all duration-300 ${item.href ? 'hover:border-cyber-cyan/50 hover:shadow-cyan-glow cursor-none' : ''}`}
+                >
+                  <div className="w-12 h-12 rounded-xl bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan group-hover:bg-cyber-cyan/20 transition-colors flex-shrink-0">
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-slate-500 text-xs font-mono mb-1 tracking-wider">{item.label}</div>
+                    <div className="text-white text-sm font-medium group-hover:text-cyber-cyan transition-colors truncate">
                       {item.value}
-                    </a>
-                  ) : (
-                    <span className="text-white text-sm font-medium">{item.value}</span>
+                    </div>
+                  </div>
+                  {item.href && item.href.startsWith('http') && (
+                    <FiExternalLink size={14} className="text-slate-600 group-hover:text-cyber-cyan transition-colors flex-shrink-0" />
                   )}
-                </div>
-              </div>
-            ))}
+                </CardWrapper>
+              );
+            })}
 
             {/* Availability Badge */}
             <div className="cyber-card rounded-xl p-4">

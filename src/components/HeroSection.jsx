@@ -146,9 +146,9 @@ const HeroSection = () => {
 
         {/* Description */}
         <p className="max-w-2xl mx-auto text-slate-400 text-lg leading-relaxed mb-10">
-          Crafting intelligent solutions at the intersection of{' '}
+          Crafting solutions at the intersection of{' '}
           <span className="text-cyber-cyan font-semibold">hardware</span> and{' '}
-          <span className="text-cyber-cyan font-semibold">software</span> — from embedded circuits to AI models.
+          <span className="text-cyber-cyan font-semibold">software</span> — from embedded circuits to intelligent systems.
         </p>
 
         {/* CTA Buttons */}
@@ -168,7 +168,7 @@ const HeroSection = () => {
         </div>
 
         {/* Social Links */}
-        <div className="flex items-center justify-center gap-6">
+        <div className="flex items-center justify-center gap-6 mb-4">
           {[
             { icon: <FiGithub size={22} />, href: personalInfo.github, label: "GitHub" },
             { icon: <FiLinkedin size={22} />, href: personalInfo.linkedin, label: "LinkedIn" },
@@ -183,7 +183,7 @@ const HeroSection = () => {
               className="group relative p-3 rounded-xl border border-cyber-cyan/20 bg-cyber-cyan/5 text-slate-400 hover:text-cyber-cyan hover:border-cyber-cyan/50 transition-all duration-300 hover:shadow-cyan-glow cursor-none"
             >
               {icon}
-              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-mono text-cyber-cyan opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-mono text-cyber-cyan bg-dark-navy/90 px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                 {label}
               </span>
             </a>
@@ -194,7 +194,7 @@ const HeroSection = () => {
       {/* Scroll indicator */}
       <button
         onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-slate-500 hover:text-cyber-cyan transition-colors cursor-none group"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-slate-500 hover:text-cyber-cyan transition-colors cursor-none group"
       >
         <span className="font-mono text-xs tracking-widest">SCROLL</span>
         <div className="relative w-5 h-8 rounded-full border border-slate-600 group-hover:border-cyber-cyan transition-colors flex justify-center pt-1.5">
